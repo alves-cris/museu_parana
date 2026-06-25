@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museu Virtual - Os Motores do Paraná</title>
+    <style>
+        :root {
+            --cor-mate: #4a5d4e;
+            --cor-madeira: #8c6239;
+            --cor-cafe: #4e3629;
+            --cor-para: #af4425;
+            --claro: #fcfaf7;
+            --escuro: #2b2622;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--claro);
+            color: var(--escuro);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=1200') no-repeat center/cover;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Menu de Navegação Interativo */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--escuro);
+            sticky: top;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover, nav button.active {
+            border-bottom: 3px solid white;
+        }
+
+        nav button#btn-mate.active { border-color: var(--cor-mate); color: #a9dfbf; }
+        nav button#btn-madeira.active { border-color: var(--cor-madeira); color: #f5cba7; }
+        nav button#btn-cafe.active { border-color: var(--cor-cafe); color: #edbb99; }
+        nav button#btn-galeria.active { border-color: var(--cor-para); color: #f5b041; }
+
+        /* Container das Exposições */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .sala-museu {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .sala-museu.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilização dos Cards e Conteúdo */
+        .intro-sala {
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--escuro);
+            padding-left: 1rem;
+        }
+
+        .grid-exposicao {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card-info {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card-info:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-info .img-placeholder {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-info .conteudo {
+            padding: 1.5rem;
+        }
+
+        .card-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cores temáticas para as salas */
+        .sala-mate h2 { color: var(--cor-mate); }
+        .sala-madeira h2 { color: var(--cor-madeira); }
+        .sala-cafe h2 { color: var(--cor-cafe); }
+        .sala-galeria h2 { color: var(--cor-para); }
+
+        /* Seção Comparativa Especial */
+        .painel-comparativo {
+            background-color: #f0eae1;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 4px solid var(--cor-para);
+        }
+
+        .flex-comparativo {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .coluna-comparativa {
+            flex: 1;
+            min-wight: 280px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            background-color: var(--escuro);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Os Motores do Paraná</h1>
+        <p>Uma jornada interativa pelos ciclos econômicos do Mate, da Madeira e do Café, e suas conexões estéticas e ambientais.</p>
+    </header>
+
+    <nav>
+        <button id="btn-mate" class="active" onclick="mudarSala('mate')">O Ciclo do Mate</button>
+        <button id="btn-madeira" onclick="mudarSala('madeira')">A Era da Madeira</button>
+        <button id="btn-cafe" onclick="mudarSala('cafe')">A Expansão do Café</button>
+        <button id="btn-galeria" onclick="mudarSala('galeria')">Galeria Botânica PR/PA</button>
+    </nav>
+
+    <div class="container">
+
+        <section id="sala-mate" class="sala-museu sala-mate active">
+            <div class="intro-sala">
+                <h2>O Ciclo do Ouro Verde (Mate)</h2>
+                <p>Descubra como o extrativismo da erva-mate estruturou a economia e a sociedade paranaense no século XIX, impulsionando a navegação fluvial e os primeiros barões locais.</p>
+            </div>
+            
+            <div class="grid-exposicao">
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=500');">🌿</div>
+                    <div class="conteudo">
+                        <h3>Processo Produtivo</h3>
+                        <p>Do carijo ao engenho de mate: as etapas de secagem, trituração e o uso da força hidráulica ou animal no beneficiamento das folhas.</p>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=500');">🚂</div>
+                    <div class="conteudo">
+                        <h3>Fluxos de Exportação</h3>
+                        <p>O transporte pioneiro pelas carroças na Estrada da Graciosa e a consolidação do escoamento via Porto de Paranaguá para a Argentina e Uruguai.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sala-madeira" class="sala-museu sala-madeira">
+            <div class="intro-sala">
+                <h2>A Era da Madeira e a Linha de Frente</h2>
+                <p>A exploração massiva dos pinheirais que redesenhou o mapa do estado, conectando o interior aos eixos de transporte ferroviário.</p>
+            </div>
+            
+            <div class="grid-exposicao">
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=500');">🌲</div>
+                    <div class="conteudo">
+                        <h3>A Floresta de Araucárias</h3>
+                        <p>A transformação drástica da paisagem natural. O ecossistema original que cobria o planalto paranaense e o avanço das frentes extrativistas.</p>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1547628641-ec2098ec5812?q=80&w=500');">🏗️</div>
+                    <div class="conteudo">
+                        <h3>As Serrarias e as Ferrovias</h3>
+                        <p>O surgimento de cidades ao longo das ferrovias (como a Estrada de Ferro Paraná-Santa Catarina) e o papel das grandes serrarias a vapor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sala-cafe" class="sala-museu sala-cafe">
+            <div class="intro-sala">
+                <h2>A Expansão do Café e a Terra Roxa</h2>
+                <p>A marcha cafeeira que colonizou o Norte do Paraná, transformando florestas tropicais em um mar de cafezais e gerando novos polos urbanos.</p>
+            </div>
+            
+            <div class="grid-exposicao">
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=500');">☕</div>
+                    <div class="conteudo">
+                        <h3>A "Terra Roxa"</h3>
+                        <p>A fertilidade excepcional do solo de origem basáltica que atraiu imigrantes de diversas nacionalidades e migrantes de outros estados.</p>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=500');">🚢</div>
+                    <div class="conteudo">
+                        <h3>O Porto de Paranaguá</h3>
+                        <p>A logística de transporte que ligava o Norte Pioneiro ao porto, tornando o Paraná o maior produtor mundial de café na década de 1950.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sala-galeria" class="sala-museu sala-galeria">
+            <div class="intro-sala">
+                <h2>Galeria Botânica e Econômica: Diálogos PR ↔ PA</h2>
+                <p>Um espaço de convergência artística e histórica. Inspirado no paisagismo e nas ricas representações da flora amazônica da Arte Paraense, propomos um paralelo estético e econômico entre as riquezas desses dois estados.</p>
+            </div>
+
+            <div class="grid-exposicao">
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1545249390-6bdfa286032f?q=80&w=500');">🎨</div>
+                    <div class="conteudo">
+                        <h3>A Visualidade Naturalista</h3>
+                        <p>Como a sensibilidade artística paraense em retratar a imponência da Amazônia inspira a leitura visual da majestosa Floresta de Araucárias e dos ecossistemas do Sul.</p>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1601574961175-103362141505?q=80&w=500');">🏺</div>
+                    <div class="conteudo">
+                        <h3>Identidade e Ecologia</h3>
+                        <p>A arte como registro da transformação geográfica e como manifesto de preservação das identidades regionais ligadas à terra.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="painel-comparativo">
+                <h3>Paralelo do Extrativismo: Norte & Sul</h3>
+                <p>Embora distantes geograficamente, Paraná e Pará compartilham histórias profundas baseadas nos ciclos de suas florestas nativas:</p>
+                
+                <div class="flex-comparativo">
+                    <div class="coluna-comparativa">
+                        <h4>Extrativismo Paraense (Amazônia)</h4>
+                        <ul>
+                            <li><strong>Principais Recursos:</strong> Látex (Ciclo da Borracha) e Castanha-do-Pará.</li>
+                            <li><strong>Dinâmica Espacial:</strong> Exploração ao longo das bacias hidrográficas amazônicas.</li>
+                            <li><strong>Impacto Visual na Arte:</strong> Representação das matas densas, rios colossais e a relação simbiótica do ribeirinho com a floresta.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="coluna-comparativa">
+                        <h4>Extrativismo Paranaense (Planalto)</h4>
+                        <ul>
+                            <li><strong>Principais Recursos:</strong> Erva-Mate nativa e Madeira (Pinheiro-do-Paraná).</li>
+                            <li><strong>Dinâmica Espacial:</strong> Interiorização apoiada no avanço das ferrovias e clareamento para a agricultura.</li>
+                            <li><strong>Impacto Visual na Arte:</strong> O desenho icônico e geométrico da copa das araucárias e as linhas retas das frentes colonizadoras.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Museu Interativo Online - Os Motores do Paraná. Desenvolvido para fins educacionais e Culturais.</p>
+    </footer>
+
+    <script>
+        function mudarSala(idSala) {
+            // Remove a classe 'active' de todas as salas e botões
+            const salas = document.querySelectorAll('.sala-museu');
+            const botoes = document.querySelectorAll('nav button');
+            
+            salas.forEach(sala => sala.classList.remove('active'));
+            botoes.forEach(botao => botao.classList.remove('active'));
+            
+            // Adiciona a classe 'active' na sala e no botão selecionados
+            document.getElementById(`sala-${idSala}`).classList.add('active');
+            document.getElementById(`btn-${idSala}`).classList.add('active');
+            
+            // Rola a página suavemente para o início do conteúdo da sala
+            window.scrollTo({
+                top: document.querySelector('nav').offsetTop,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
