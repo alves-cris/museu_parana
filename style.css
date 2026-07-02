@@ -1,0 +1,281 @@
+/* Configurações Gerais - Estética de Museu Antigo com Tons de Marrom */
+:root {
+    --bg-pergaminho: #eedec9;     /* Marrom claro / pergaminho envelhecido */
+    --bg-card: #d7be9e;           /* Marrom suave para os cards */
+    --text-principal: #321b04;    /* Marrom bem escuro para o texto */
+    --marrom-escuro: #4a2d11;     /* Tom de pinhão / madeira escura */
+    --marrom-medio: #704825;      /* Marrom intermediário */
+    --borda-ouro: #c29948;        /* Detalhes em ouro velho */
+    --azul-gralha: #104e8b;       /* Azul da Gralha Azul para destaques e botões */
+    --azul-gralha-hover: #1864ab; /* Azul mais claro para o hover */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif;
+    background-color: var(--bg-pergaminho);
+    color: var(--text-principal);
+    line-height: 1.6;
+    
+    /* Efeito de transição suave ao carregar a página */
+    opacity: 0;
+    animation: fadeInPage 1s ease-in forwards;
+    
+    /* Imagem de fundo temática: Araucária e Gralha Azul */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' opacity='0.06'><path d='M30,120 Q40,70 50,20 Q60,70 70,120 Z' fill='%234a2d11'/><path d='M20,60 Q50,55 80,60' stroke='%234a2d11' stroke-width='3' fill='none'/><path d='M15,80 Q50,75 85,80' stroke='%234a2d11' stroke-width='3' fill='none'/><path d='M10,100 Q50,95 90,100' stroke='%234a2d11' stroke-width='3' fill='none'/><rect x='46' y='120' width='8' height='40' fill='%234a2d11'/><circle cx='150' cy='60' r='12' fill='%23104e8b'/><path d='M135,62 L150,50 L165,65 Z' fill='%23104e8b'/><path d='M150,60 L162,58 L155,70 Z' fill='%23000000'/></svg>");
+    background-repeat: repeat;
+}
+
+/* Transição de tela suave */
+@keyframes fadeInPage {
+    to { opacity: 1; }
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--marrom-escuro);
+    color: var(--bg-pergaminho);
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 6px double var(--borda-ouro);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+}
+
+header .subtitle {
+    margin: 10px 0 0 0;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--borda-ouro);
+}
+
+/* Seção da Questão Motriz */
+.intro-section {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 15px;
+    text-align: center;
+}
+
+.containerBox {
+    background-color: var(--bg-card);
+    border: 3px double var(--marrom-escuro);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.1);
+}
+
+.intro-section h2 {
+    color: var(--marrom-escuro);
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+.quest-motriz {
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: bold;
+    color: #211202;
+}
+
+.instruction {
+    font-size: 0.95rem;
+    color: #55402b;
+    font-weight: bold;
+}
+
+/* Galeria do Museu */
+.museum-gallery {
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+    padding: 0 25px;
+}
+
+/* Layout Responsivo Base: Celular (Mobile First) */
+.gallery-grid {
+    display: block;
+}
+
+/* Botões para cada categoria transformados em elementos clicáveis bem definidos */
+.exhibit-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--marrom-escuro);
+    border-radius: 10px;
+    padding: 25px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    display: block;
+    font-family: 'Comic Sans MS', sans-serif;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    
+    /* Transição suave para efeitos de hover e clique */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Efeito ao passar o mouse / focar nos botões das categorias */
+.exhibit-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 14px rgba(74, 44, 17, 0.25);
+    background-color: #f0dfcb;
+    border-color: var(--borda-ouro);
+}
+
+.exhibit-card h3 {
+    margin: 0 0 15px 0;
+    color: var(--marrom-escuro);
+    font-size: 1.2rem;
+}
+
+/* Botão de Ação interno (estilo Gralha Azul) */
+.view-btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: var(--azul-gralha);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.exhibit-card:hover .view-btn {
+    background-color: var(--azul-gralha-hover);
+    transform: translateY(-2px);
+}
+
+/* O Modal (Janela de Exposição Aberta) */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(50, 27, 4, 0.7); 
+    backdrop-filter: blur(4px);
+    
+    /* Transição de esmaecimento do modal */
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    background-color: var(--bg-pergaminho);
+    margin: 10% auto; 
+    padding: 25px;
+    border: 8px double var(--marrom-escuro);
+    border-radius: 12px;
+    width: 90%; 
+    max-width: 650px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    position: relative;
+    
+    /* Transição suave de entrada do conteúdo */
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    color: var(--marrom-escuro);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--azul-gralha);
+}
+
+#modal-title {
+    color: var(--marrom-escuro);
+    margin-top: 0;
+    padding-right: 25px;
+    font-size: 1.5rem;
+}
+
+.divider {
+    border: 0;
+    height: 2px;
+    background-image: linear-gradient(to right, rgba(0,0,0,0), var(--borda-ouro), rgba(0,0,0,0));
+    margin-bottom: 20px;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--marrom-escuro);
+    color: var(--bg-pergaminho);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    border-top: 4px solid var(--borda-ouro);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Adaptação para Tablet e Computador)
+   ========================================================================== */
+
+/* TABLETS (Telas a partir de 600px) */
+@media screen and (min-width: 600px) {
+    header {
+        padding: 50px 20px;
+    }
+    header h1 {
+        font-size: 2.6rem;
+    }
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas no tablet */
+        gap: 20px;
+    }
+    .exhibit-card {
+        margin-bottom: 0;
+    }
+    .modal-content {
+        margin: 5% auto;
+        width: 80%;
+    }
+}
+
+/* COMPUTADORES / DESKTOPS (Telas a partir de 992px) */
+@media screen and (min-width: 992px) {
+    header h1 {
+        font-size: 3rem;
+    }
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no computador */
+        gap: 25px;
+    }
+    .gallery-grid .exhibit-card:nth-child(4) {
+        grid-column: span 1;
+    }
+    .modal-content {
+        width: 60%;
+        padding: 35px;
+    }
+    #modal-title {
+        font-size: 1.8rem;
+    }
+}
